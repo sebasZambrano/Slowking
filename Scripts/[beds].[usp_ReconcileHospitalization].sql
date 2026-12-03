@@ -1264,12 +1264,14 @@ BEGIN
                         1
                     FROM
                         dbo.VMedicinesSupplies AS V
-                    INNER JOIN dbo.CHCAMASHO AS C ON C.CODICAMAS = A2.CODICAMAS
-                    INNER JOIN dbo.HCFISIPRO AS H ON H.NUMINGRES = A2.NUMINGRES AND H.CODPRODUC = V.Codigo AND H.UFUCODIGO = C.UFUCODIGO
+                    INNER JOIN dbo.CHCAMASHO AS C1 ON C1.CODICAMAS = A1.CODICAMAS
+                    INNER JOIN dbo.CHCAMASHO AS C2 ON C2.CODICAMAS = A2.CODICAMAS
+                    INNER JOIN dbo.HCFISIPRO AS H ON H.NUMINGRES = A2.NUMINGRES AND H.CODPRODUC = V.Codigo AND H.UFUCODIGO = C2.UFUCODIGO
                     WHERE
                         V.Ingreso = A2.NUMINGRES
                         AND V.Fisico > 0
                         AND A1.CODICAMAS <> A2.CODICAMAS
+                        AND C1.UFUCODIGO <> C2.UFUCODIGO
                 )
 
               /* La cama actual no puede estar ocupada por
